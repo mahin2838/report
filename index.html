@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mahin · 2026 glassmorph</title>
+  <style>
+    /* ----------------------------------------------
+       DEEP GLASS 2026 — guns.lol inspired aesthetic
+       Dark theme, liquid glass, animated neon breath
+    ------------------------------------------------ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-solid: #04040a;
+      --bg-deeper: #000002;
+      --glass-core: rgba(8, 12, 20, 0.35);
+      --glass-edge: rgba(25, 30, 45, 0.25);
+      --accent-cyan: #00fff0;
+      --accent-mag: #ff3b9b;
+      --accent-violet: #b07cff;
+      --accent-blue: #3c80ff;
+      --text-bright: #f0f6ff;
+      --text-soft: #bcc9e0;
+      --radius-card: 32px;
+      --radius-inner: 22px;
+      --border-glow: rgba(255, 255, 255, 0.05);
+      --shadow-heavy: 0 40px 140px rgba(0, 0, 0, 0.9);
+      --transition-slow: 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-solid);
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(0, 255, 240, 0.05) 0%, transparent 30%),
+        radial-gradient(circle at 90% 70%, rgba(176, 124, 255, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 40% 80%, rgba(255, 59, 155, 0.04) 0%, transparent 35%),
+        linear-gradient(145deg, var(--bg-deeper) 0%, #0b0b18 100%);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: var(--text-soft);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* -- floating organic orbs (liquid blobs) -- */
+    .blob {
+      position: fixed;
+      z-index: 0;
+      border-radius: 50%;
+      filter: blur(90px) saturate(150%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      opacity: 0.3;
+      animation: blobMotion 22s infinite alternate ease-in-out;
+    }
+    .blob-1 {
+      width: 70vmax;
+      height: 70vmax;
+      left: -20vmax;
+      top: -10vmax;
+      background: radial-gradient(circle, rgba(0,255,240,0.25) 0%, rgba(60,128,255,0.1) 50%, transparent 70%);
+      animation-duration: 26s;
+    }
+    .blob-2 {
+      width: 80vmin;
+      height: 80vmin;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle, rgba(255,59,155,0.22) 0%, rgba(176,124,255,0.18) 60%, transparent 80%);
+      animation-duration: 20s;
+      animation-delay: -5s;
+    }
+    .blob-3 {
+      width: 100vmin;
+      height: 100vmin;
+      left: 30%;
+      top: 20%;
+      background: radial-gradient(circle, rgba(176,124,255,0.2) 0%, rgba(0,255,240,0.08) 60%, transparent 80%);
+      animation-duration: 30s;
+      animation-delay: -10s;
+    }
+    @keyframes blobMotion {
+      0% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(5%, 5%) scale(1.1); }
+      66% { transform: translate(-5%, -2%) scale(0.95); }
+      100% { transform: translate(2%, -5%) scale(1.05); }
+    }
+
+    /* -- high-frequency glass grid (barely visible, adds texture) -- */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background-image: 
+        linear-gradient(rgba(150, 220, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(150, 220, 255, 0.02) 1px, transparent 1px);
+      background-size: 80px 80px;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+    }
+
+    /* -- dynamic scan / aurora -- */
+    .aurora-sweep {
+      position: fixed;
+      inset: -50%;
+      z-index: 1;
+      background: radial-gradient(ellipse at 70% 40%, rgba(0,255,240,0.02) 0%, transparent 40%),
+                  radial-gradient(ellipse at 30% 80%, rgba(255,59,155,0.02) 0%, transparent 40%);
+      filter: blur(50px);
+      animation: auroraSpin 18s infinite linear;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    @keyframes auroraSpin {
+      0% { transform: rotate(0deg) scale(1.2); opacity: 0.5; }
+      50% { transform: rotate(10deg) scale(1.4); opacity: 0.8; }
+      100% { transform: rotate(0deg) scale(1.2); opacity: 0.5; }
+    }
+
+    /* -- subtle grain (whisper texture) -- */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc0IiBudW1PY3RhdmVzPSIzIiAvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNmKSIgb3BhY2l0eT0iMC4wMjUiIC8+PC9zdmc+');
+      opacity: 0.2;
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+    }
+
+    /* ---- main container (centered) ---- */
+    .wrap {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      backdrop-filter: blur(2px);
+    }
+
+    /* -------- NEXT-GEN GLASS CARD (2026) -------- */
+    .glass {
+      width: min(980px, 96vw);
+      border-radius: var(--radius-card);
+      padding: 32px;
+      background: var(--glass-core);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--border-glow);
+      box-shadow: 
+        0 60px 180px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+        0 0 60px rgba(0, 255, 240, 0.15) inset;
+      position: relative;
+      transition: var(--transition-slow);
+      color: var(--text-bright);
+    }
+
+    .glass:hover {
+      transform: translateY(-10px) scale(1.01);
+      box-shadow: 
+        0 80px 220px rgba(0, 0, 0, 0.95),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        0 0 80px rgba(176, 124, 255, 0.3) inset;
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    /* glowing rim animation (conic, morphing) */
+    .glass::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: calc(var(--radius-card) + 6px);
+      background: conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(0, 255, 240, 0.25),
+        rgba(176, 124, 255, 0.3),
+        rgba(255, 59, 155, 0.25),
+        rgba(60, 128, 255, 0.25),
+        rgba(0, 255, 240, 0.25)
+      );
+      filter: blur(30px) saturate(200%);
+      opacity: 0.7;
+      z-index: -1;
+      animation: rimRotate 8s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes rimRotate {
+      0% { transform: rotate(0deg); opacity: 0.5; }
+      50% { transform: rotate(180deg); opacity: 1; }
+      100% { transform: rotate(360deg); opacity: 0.5; }
+    }
+
+    /* inner living light (veins) */
+    .inner-aura {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-card);
+      background: 
+        radial-gradient(600px 200px at 20% 30%, rgba(0,255,240,0.08), transparent 50%),
+        radial-gradient(700px 300px at 90% 70%, rgba(176,124,255,0.1), transparent 60%),
+        radial-gradient(500px 200px at 40% 60%, rgba(255,59,155,0.07), transparent 50%);
+      filter: blur(40px);
+      mix-blend-mode: screen;
+      opacity: 0.6;
+      pointer-events: none;
+      transition: var(--transition-slow);
+      animation: breatheAura 10s ease-in-out infinite;
+    }
+    .glass:hover .inner-aura {
+      opacity: 1;
+      filter: blur(35px) saturate(160%);
+    }
+    @keyframes breatheAura {
+      0% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 0.5; }
+    }
+
+    /* header section (refined) */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 5;
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: rgba(0, 255, 240, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.8);
+      text-shadow: 0 0 20px rgba(0,255,240,0.5);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    }
+    .title {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      background: linear-gradient(130deg, #fff, #b0e0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 40px rgba(0,255,240,0.3);
+    }
+    .title span {
+      font-weight: 300;
+      color: var(--text-soft);
+      background: none;
+      -webkit-text-fill-color: #b0c0d0;
+      margin-left: 8px;
+      font-size: 20px;
+    }
+
+    /* table container (glass inside glass) */
+    .table-wrap {
+      border-radius: 24px;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.02);
+      overflow-x: auto;
+      position: relative;
+      z-index: 6;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      min-width: 520px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 20px 24px;
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #98a9c7;
+      background: rgba(10, 15, 25, 0.4);
+      border-bottom: 1px solid rgba(0, 255, 240, 0.1);
+    }
+
+    tbody td {
+      padding: 18px 24px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.02);
+      transition: background 0.25s, transform 0.25s;
+    }
+
+    tbody tr {
+      transition: 0.25s;
+    }
+
+    tbody tr:hover {
+      background: rgba(0, 255, 240, 0.02);
+      backdrop-filter: blur(2px);
+    }
+
+    tbody tr:hover td:first-child {
+      border-left: 2px solid var(--accent-cyan);
+      padding-left: 22px;
+    }
+
+    .name-cell {
+      font-weight: 700;
+      font-size: 18px;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      text-shadow: 0 0 15px rgba(176,124,255,0.4);
+    }
+
+    /* score pills — liquid glass orbs */
+    .score {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 16px;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      color: #fff;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      transition: 0.2s;
+      animation: scoreGlow 3.2s infinite alternate;
+    }
+
+    @keyframes scoreGlow {
+      0% { box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 10px rgba(0,255,240,0.2); background: rgba(10,20,30,0.4); }
+      100% { box-shadow: 0 15px 40px rgba(0,0,0,0.8), 0 0 30px rgba(176,124,255,0.5); background: rgba(20,25,40,0.5); border-color: rgba(176,124,255,0.2); }
+    }
+
+    /* individual pill accents via inline styles (keep variability) */
+    .score[data-style="cyan"] { border-color: rgba(0,255,240,0.2); }
+    .score[data-style="violet"] { border-color: rgba(176,124,255,0.2); }
+    .score[data-style="pink"] { border-color: rgba(255,59,155,0.2); }
+
+    /* floating micro element (evolved) */
+    .micro-pod {
+      position: absolute;
+      right: 6%;
+      top: 12%;
+      width: 140px;
+      height: 100px;
+      background: rgba(10, 20, 30, 0.2);
+      backdrop-filter: blur(20px);
+      border-radius: 40px;
+      border: 1px solid rgba(0,255,240,0.1);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+      transform: rotate(6deg);
+      animation: floatPod 8s infinite alternate;
+      z-index: 7;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: rgba(255,255,255,0.2);
+      font-size: 10px;
+      overflow: hidden;
+    }
+    .micro-pod::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(0,255,240,0.1), transparent 70%);
+      filter: blur(10px);
+    }
+    .micro-pod .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 20px var(--accent-cyan);
+      margin: 4px;
+    }
+
+    @keyframes floatPod {
+      0% { transform: translateY(0) rotate(6deg) scale(1); }
+      100% { transform: translateY(-25px) rotate(2deg) scale(1.02); }
+    }
+
+    /* additional decorative line (cyber) */
+    .cyber-line {
+      position: absolute;
+      bottom: 20px;
+      left: 30px;
+      height: 2px;
+      width: 120px;
+      background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-violet), transparent);
+      filter: blur(3px);
+      opacity: 0.5;
+      z-index: 5;
+    }
+
+    /* responsiveness */
+    @media (max-width: 680px) {
+      .glass { padding: 20px; }
+      .logo { width: 48px; height: 48px; font-size: 26px; }
+      .title { font-size: 20px; }
+      .micro-pod { display: none; }
+      thead th, tbody td { padding: 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- background living blobs -->
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+  <div class="aurora-sweep" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="wrap" role="main">
+    <section class="glass" aria-labelledby="glassTitle">
+      <div class="inner-aura" aria-hidden="true"></div>
+
+      <!-- header with 2026 vibe -->
+      <header class="header">
+        <div class="logo" aria-hidden="true">⍟</div>
+        <div class="title" id="glassTitle">MAHIN <span>// 2026</span></div>
+      </header>
+
+      <!-- table : marks with glassmorph style -->
+      <div class="table-wrap" role="table" aria-label="Student marks">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Subject</th>
+              <th style="text-align:right">Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name-cell" rowspan="3">Mahin Naveed</td>
+              <td>English</td>
+              <td style="text-align:right"><span class="score" data-style="cyan">95</span></td>
+            </tr>
+            <tr>
+              <td>Mathematics</td>
+              <td style="text-align:right"><span class="score" data-style="violet" style="background:rgba(30,20,40,0.4); border-color:rgba(176,124,255,0.3);">85</span></td>
+            </tr>
+            <tr>
+              <td>Science</td>
+              <td style="text-align:right"><span class="score" data-style="pink" style="background:rgba(40,20,30,0.4); border-color:rgba(255,59,155,0.3);">93</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- floating micro-pod (aesthetic detail) -->
+      <div class="micro-pod" aria-hidden="true">
+        <div class="dot"></div>
+        <div class="dot" style="background:var(--accent-violet); box-shadow:0 0 20px var(--accent-violet);"></div>
+        <div style="margin-top:6px; opacity:0.6; font-size:9px;">LIVE · 2026</div>
+      </div>
+
+      <!-- subtle cyber line accent -->
+      <div class="cyber-line" aria-hidden="true"></div>
+    </section>
+  </main>
+</body>
+</html>
